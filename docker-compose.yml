@@ -1,0 +1,37 @@
+# এক কমান্ডে পুরো system:  docker compose up -d
+#   Dashboard → http://localhost:8501     API docs → http://localhost:8000/docs
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: supplytwin
+      POSTGRES_USER: twin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twin -d supplytwin"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://twin:${POSTGRES_PASSWORD}@db:5432/supplytwin
+    ports: ["8501:8501"]
+    depends_on: {db: {condition: service_healthy}}
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://twin:${POSTGRES_PASSWORD}@db:5432/supplytwin
+    ports: ["8000:8000"]
+    depends_on: {db: {condition: service_healthy}}
+    restart: unless-stopped
+
+volumes:
+  pgdata:

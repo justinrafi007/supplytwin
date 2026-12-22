@@ -1,0 +1,5 @@
+sku,name,category,unit_cost,base_price,lead_time_days,lead_time_variability_days,selling_window_days,freight_per_unit,duty_rate,salvage_price,moq
+JEANS-001,Denim Jeans,Apparel,20.0,40.0,30,7,150,2.0,0.0,10.0,500
+TSHIRT-001,Cotton T-Shirt,Apparel,8.0,19.0,25,7,150,0.8,0.0,4.0,500
+JACKET-001,Winter Jacket,Apparel,55.0,129.0,45,7,150,4.0,0.0,30.0,500
+SNEAKER-001,Running Sneaker,Footwear,38.0,89.0,35,7,150,3.0,0.0,25.0,500
